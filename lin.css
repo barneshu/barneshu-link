@@ -1,0 +1,479 @@
+:root {
+    --neon-cyan: #0ff;
+    --neon-magenta: #f0f;
+    --dark-bg: #121212;
+    --card-bg: rgba(18, 18, 18, 0.95);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Consolas', monospace; /* Futurisztikusabb betűtípus */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--dark-bg);
+    color: var(--neon-cyan);
+    overflow: hidden; /* A szegélyek miatt */
+}
+
+/* Állandóan futó "digitális zaj" a háttérben */
+
+
+@keyframes background-scroll {
+    to {
+        background-position: 0 1000px;
+    }
+}
+
+/* A profilkártya (a fő doboz) */
+.profile-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.2), 0 0 40px rgba(255, 0, 255, 0.2);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    border: 2px solid var(--neon-cyan); /* Neon belső keret */
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+/* Kettős neon keret effektus */
+.neon-border::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 3px solid var(--neon-magenta);
+    border-radius: 20px;
+    box-shadow: 0 0 25px var(--neon-magenta);
+    z-index: -1;
+}
+
+@keyframes neon-pulse {
+    from {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 15px var(--neon-cyan), 0 0 25px var(--neon-magenta);
+    }
+    to {
+        border-color: var(--neon-magenta);
+        box-shadow: 0 0 25px var(--neon-magenta), 0 0 15px var(--neon-cyan);
+    }
+}
+
+/* A kis "glitch" sarkok a képről */
+.glitch-effect {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+    animation: glitch-flicker 0.1s infinite alternate;
+}
+
+.top-left { top: -2px; left: -2px; }
+.bottom-right { bottom: -2px; right: -2px; }
+
+@keyframes glitch-flicker {
+    to {
+        opacity: 0.7;
+        transform: scale(1.1);
+        background-color: var(--neon-magenta);
+        box-shadow: 0 0 10px var(--neon-magenta);
+    }
+}
+
+/* Profil terület elrendezése */
+.profile-area {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.extreme-label {
+    font-size: 0.8em;
+    color: var(--neon-magenta);
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--neon-magenta);
+}
+
+/* Profilkép keret (a külső neon kör) */
+.profile-picture-frame {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 10px var(--neon-cyan);
+    margin-right: 25px;
+    position: relative;
+    overflow: hidden;
+    animation: rotate-border 5s linear infinite;
+}
+
+/* Animált keret forgatása */
+@keyframes rotate-border {
+    to { transform: rotate(360deg); }
+}
+
+.profile-picture {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* Ide lehetne háttérképet tenni: */
+    /* background-image: url('profil_kep_url.jpg'); */
+    background-image: url(IMG_5357.jpg); /* Helykitöltő háttér */
+    background-size: cover;
+    background-position: center;
+    border: 4px solid var(--card-bg); /* Kisebb belső keret */
+}
+
+h2 {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 900;
+    text-shadow: 0 0 10px var(--neon-cyan);
+    color: white;
+}
+
+.tagline {
+    margin-top: 5px;
+    color: var(--neon-magenta);
+    font-size: 1.1em;
+    text-shadow: 0 0 5px var(--neon-magenta);
+}
+
+/* Kiemelt link stílusa */
+.featured-link {
+    display: block;
+    margin-top: 10px;
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-size: 0.9em;
+    border: 1px dashed var(--neon-cyan);
+    padding: 5px;
+    border-radius: 5px;
+    transition: all 0.2s;
+}
+
+.featured-link:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+}
+
+/* Közösségi média gombok */
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    border: 1px solid;
+    transition: all 0.3s ease;
+}
+
+.social-btn i {
+    margin-right: 10px;
+    font-size: 1.3em;
+}
+
+/* Konkrét gomb stílusok és árnyékok */
+.instagram-glow {
+    background-color: #E1306C;
+    border-color: #E1306C;
+    box-shadow: 0 0 15px #E1306C;
+}
+.instagram-glow:hover {
+    box-shadow: 0 0 25px #E1306C;
+    transform: translateY(-2px);
+}
+
+.soundcloud-glow {
+    background-color: #ff8800;
+    border-color: #ff8800;
+    box-shadow: 0 0 15px #ff8800;
+}
+.soundcloud-glow:hover {
+    box-shadow: 0 0 25px #ff8800;
+    transform: translateY(-2px);
+}
+
+.discord-glow {
+    background-color: #7289DA;
+    border-color: #7289DA;
+    box-shadow: 0 0 15px #7289DA;
+}
+.discord-glow:hover {
+    box-shadow: 0 0 25px #7289DA;
+    transform: translateY(-2px);
+}
+
+/* Új stílus a Mátrix Canvas-hez */
+
+/* TÖRLÉS: Távolítsa el a korábbi .glitch-background stílust, mivel azt felváltja a Canvas! */
+/* .glitch-background {
+    ... EZT TÖRÖLJÜK ...
+}
+*/
+
+/* ÚJ STÍLUS a WEBGL-nek */
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -3; /* A legalsó réteg */
+    pointer-events: none;
+    opacity: 0.9;
+    /* A korábbi parallax mozgás már a JS-ben történik, itt csak a pozíciót állítjuk be */
+}
+
+/* TÖRLÉS: Távolítsa el a korábbi #matrix-canvas stílusblokkot */
+/* TÖRLÉS: Távolítsa el a korábbi .glitch-background stílusblokkot */
+
+/* ... (a többi CSS stílus marad) ... */
+
+:root {
+    --neon-cyan: #0ff;
+    --neon-magenta: #f0f;
+    --neon-yellow: #ff9900; /* ÚJ, KONTRASZT SZÍN */
+    --dark-bg: #121212;
+    --card-bg: rgba(18, 18, 18, 0.95);
+    --futuristic-font: 'Orbitron', monospace; 
+}
+
+/* ... (body, #matrix-canvas, stb. stílusok maradnak) ... */
+
+
+/* Profil kártya */
+.profile-card {
+    /* ... (a korábbi CSS stílusok) ... */
+    overflow: hidden; /* A Scanline réteghez */
+}
+
+/* ÚJ: CRT/SCANLINE EFFEKTUS */
+.profile-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    opacity: 0.8; /* Finom scanline */
+    z-index: 10;
+}
+
+/* Dinamikus, Random Pulzálás (CSS animáció frissítése) */
+@keyframes neon-pulse {
+    0% {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-magenta);
+    }
+    50% {
+        border-color: var(--neon-yellow); /* Sárga villanás */
+        box-shadow: 0 0 20px var(--neon-yellow), 0 0 30px var(--neon-cyan);
+    }
+    100% {
+        border-color: var(--neon-magenta);
+        box-shadow: 0 0 10px var(--neon-magenta), 0 0 20px var(--neon-cyan);
+    }
+}
+/* A neon-pulse animációt gyorsabbá tesszük az extrább hatásért (pl. 0.8s helyett 0.6s): */
+.profile-card {
+    /* ... (a korábbi CSS stílusok) ... */
+    animation: neon-pulse 0.8s infinite alternate; /* Még mindig elegáns, de gyors */
+}
+
+
+/* Kiemelt link stílusa FRISSÍTÉS */
+.featured-link {
+    /* ... (a korábbi CSS stílusok) ... */
+    color: var(--neon-yellow); /* Sárga kiemelés */
+    border: 1px dashed var(--neon-yellow);
+}
+
+.featured-link:hover {
+    background-color: rgba(255, 153, 0, 0.1); /* Sárga háttér hoverkor */
+}
+
+/* Esetlegesen a h2 és tagline szövegnek is adhatunk sárga árnyékot, hogy még extrább legyen: */
+h2, .tagline {
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 10px var(--neon-magenta), 0 0 5px var(--neon-yellow);
+}
+
+body {
+    /* ... (a korábbi CSS stílusok) ... */
+    font-family: var(--futuristic-font); /* BEÁLLÍTÁS */
+    perspective: 1000px; /* 3D-s perspektíva a testre (ez kulcsfontosságú) */
+}
+
+/* Profil kártya */
+.profile-card {
+    /* ... (a korábbi CSS stílusok) ... */
+    transition: transform 0.1s ease-out; /* Finomabb mozgás */
+    transform-style: preserve-3d; /* Ez engedi a 3D forgatást */
+}
+
+/* Canvas pozícionálása - Hozzáadva a mozgás támogatása */
+
+
+/* Szövegek és címek a jobb olvashatóságért (pl. árnyékok erősítése) */
+h2, .tagline {
+    text-shadow: 0 0 15px var(--neon-cyan), 0 0 25px var(--neon-magenta);
+}
+
+/* ÚJ: Scanline animáció */
+@keyframes scanline-move {
+    to {
+        background-position: 0 100%;
+    }
+}
+
+/* CRT/SCANLINE EFFEKTUS FRISSÍTÉS */
+.profile-card::after {
+    /* ... (a korábbi CSS stílusok) ... */
+    background: repeating-linear-gradient(
+        /* ... (a korábbi gradient beállítás) ... */
+    );
+    opacity: 0.8; 
+    z-index: 10;
+    
+    /* ANIMÁCIÓ HOZZÁADVA */
+    background-size: 100% 50px; /* Megadja a scanline mintázat méretét */
+    animation: scanline-move 6s linear infinite;
+}
+
+/* ÚJ CSS VÁLTOZÓK a JS eléréséhez */
+body {
+    /* ... (a korábbi CSS stílusok) ... */
+    --glitch-offset-x: 0;
+    --glitch-offset-y: 0;
+    transition: background-color 0.1s ease; /* Finomítások */
+    /* ... (a korábbi CSS stílusok) ... */
+    background-color: var(--dark-bg);
+    
+    /* ÚJ: Végtelenül mozgó textúra (nagyon alacsony opacitással) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 80 40'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='0' y1='-1' y2='1'%3E%3Cstop offset='0' stop-color='%231f1f1f'/%3E%3Cstop offset='1' stop-color='%23121212'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 0h80v40H0z'/%3E%3Cg opacity='0.05'%3E%3Ccircle fill='%2300ffff' cx='40' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 40px;
+    animation: background-move 60s linear infinite;
+}
+
+@keyframes background-move {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 80px 40px;
+    }
+}
+
+
+/* Teljes képernyős Glitch hatás (az egész tartalom eltolása) */
+.global-glitch {
+    position: relative; /* A ::before/::after rétegekhez */
+    transform: translate(var(--glitch-offset-x), var(--glitch-offset-y));
+    transition: transform 0.05s ease-out; /* Gyorsabb Glitch */
+}
+
+/* Árnyéksávok hozzáadása a Global Glitch-hez */
+.global-glitch::before,
+.global-glitch::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000; /* Minden felett */
+    pointer-events: none;
+    opacity: 0.15;
+    background-color: transparent;
+    transition: opacity 0.1s;
+}
+
+.global-glitch::before {
+    background: linear-gradient(to bottom, #f0f 0%, #0ff 100%);
+    clip-path: inset(0 0% 90% 0); /* Vékony magenta csík felül */
+    transform: translate(5px, 0);
+}
+
+.global-glitch::after {
+    background: linear-gradient(to top, #0ff 0%, #f0f 100%);
+    clip-path: inset(90% 0 0 0); /* Vékony cián csík alul */
+    transform: translate(-5px, 0);
+}
+
+/* ÚJ: Neon Spot (Egérkövető fény) */
+.neon-spot {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0) 70%);
+    filter: blur(25px);
+    pointer-events: none;
+    z-index: 5; /* A tartalom alatt, de a kártya felett */
+    mix-blend-mode: overlay; /* Keveredik a kártya háttérszínével */
+    transform: translate(-50%, -50%); /* Középre helyezés az egér alatt */
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+/* Átlátszóságnövelés hoverkor */
+.profile-card:hover .neon-spot {
+    opacity: 1;
+}
+
+/* ÚJ: Folyamatjelző sáv a felső szegélyen */
+.loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 900;
+}
+
+.loading-bar-inner {
+    height: 100%;
+    width: 99%; /* Soha nem éri el a 100%-ot! */
+    background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
+    animation: bar-glitch 1s infinite steps(5); /* Ugrál, hibásan mozog */
+}
+
+@keyframes bar-glitch {
+    0% { transform: scaleX(1); }
+    50% { transform: scaleX(0.98); }
+    100% { transform: scaleX(1); }
+}
+
+.loading-text {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: var(--neon-yellow);
+    font-size: 0.8em;
+    text-shadow: 0 0 5px var(--neon-yellow);
+}

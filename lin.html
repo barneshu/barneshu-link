@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>barneshu_ - EXTREME LINK</title>
+    <link rel="stylesheet" href="lin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="loading-bar">
+    <div class="loading-bar-inner"></div>
+    <span class="loading-text">CONNECTING: [99%]</span>
+</div>
+    <div class="glitch-background"></div>
+
+    <div class="profile-card neon-border">
+        <span class="glitch-effect top-left"></span>
+        <span class="glitch-effect bottom-right"></span>
+
+        <p class="extreme-label">EXTREME STYLE // ONLINE</p>
+
+        <div class="profile-area">
+            <div class="profile-picture-frame">
+                <div class="profile-picture"></div>
+            </div>
+            
+            <div class="profile-info">
+                <h2 class="glitch-text" data-text="barneshu_">barneshu_</h2>
+                <p class="tagline">haló haló</p>
+                <a href="https://soundcloud.com/barnesprod" target="_blank" class="featured-link">
+                    <i class="fa-brands fa-soundcloud"></i> Hallgasd meg a legújabbat
+                </a>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/barnes_hu/" target="_blank" class="social-btn instagram-glow">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+            
+            <a href="https://soundcloud.com/barnesprod" target="_blank" class="social-btn soundcloud-glow">
+                <i class="fa-brands fa-soundcloud"></i> Soundcloud
+            </a>
+            
+            <a href="https://discord.gg/meghivokod" target="_blank" class="social-btn discord-glow">
+                <i class="fa-brands fa-discord"></i> Discord Server
+            </a>
+        </div>
+    </div>
+
+    <script>
+// --- 0. Konzol Indítási Log (Glitch Stílus) ---
+const initMessages = [
+    "[SYSTEM] BOOTING BIOS v4.0",
+    "[[barneshu_]] PROTOCOL ACTIVATED.",
+    "// Establishing Connection to SC, IG, DC...",
+    "// Matrix Renderer Initialized. FPS: 20",
+    "// Audio Engine Online. Ambient Drone: 15%",
+    "WARNING: User interaction required to bypass auto-play restrictions.",
+    "CONSOLE READY. TYPE 'help' for available commands."
+];
+
+let delay = 0;
+initMessages.forEach((msg, index) => {
+    setTimeout(() => {
+        if (index === 5) console.warn(msg); // Figyelmeztetés sárgán
+        else console.log(`%c${msg}`, "color: #0ff; font-weight: bold;");
+    }, delay);
+    delay += 500;
+});
+
+// A 'help' parancs implementálása
+window.help = function() {
+    console.log("%c--- barneshu_ SYSTEM V4.0 ---", "color: #f0f; font-weight: bold;");
+    console.log("COMMANDS:");
+    console.log(" > viewLinks() - Megnyitja az összes közösségi média linket.");
+    console.log(" > toggleAmbient() - Ki/be kapcsolja a háttérzenét.");
+};
+
+window.viewLinks = function() {
+    console.log("%cACCESS GRANTED. Opening all links...", "color: #0ff;");
+    // Itt kellene megnyitni a linkeket (pl. window.open('link', '_blank');)
+    window.open('https://soundcloud.com/barnesprod', '_blank');
+    window.open('https://www.instagram.com/barnes_hu/', '_blank');
+};
+
+window.toggleAmbient = function() {
+    const audio = document.getElementById('ambient-drone');
+    if (audio.paused) {
+        audio.play();
+        console.log("%cAMBIENT DRONE: ON", "color: #0ff;");
+    } else {
+        audio.pause();
+        console.log("%cAMBIENT DRONE: OFF", "color: #f0f;");
+    }
+};
+
+// ... (ezután jönnek a korábbi JS funkciók: Glitch Text, Parallax, Audio Start, Mátrix Eső)
+    // --- 1. Glitch Text Effektus (barneshu_) ---
+    const glitchElements = document.querySelectorAll('.glitch-text');
+    
+    glitchElements.forEach(el => {
+        // ... (A korábbi Glitch Text kód ide jön)
+        setInterval(() => {
+            const text = el.getAttribute('data-text');
+            let newText = '';
+            for (let i = 0; i < text.length; i++) {
+                newText += Math.random() < 0.08 ? String.fromCharCode(Math.floor(Math.random() * 94) + 33) : text[i];
+            }
+            el.textContent = newText;
+        }, 300);
+    });
+
+    // --- 2. Parallax (Egérkövetés) ---
+    const card = document.querySelector('.profile-card');
+    const background = document.querySelector('#matrix-canvas');
+
+    document.addEventListener('mousemove', (e) => {
+        // Értékek -5 és 5 közötti eltolásra
+        const xRotate = (e.clientY / window.innerHeight - 0.5) * 10;
+        const yRotate = (e.clientX / window.innerWidth - 0.5) * -10;
+        
+        // A kártya mozgatása (3D hatás)
+        card.style.transform = `perspective(1000px) rotateX(${xRotate}deg) rotateY(${yRotate}deg)`;
+
+        // A háttér ellentétes irányú mozgatása (Parallax hatás)
+        const xMove = (e.clientX / window.innerWidth - 0.5) * -30;
+        const yMove = (e.clientY / window.innerHeight - 0.5) * -30;
+        background.style.transform = `translate(${xMove}px, ${yMove}px)`;
+    });
+
+    // --- 3. Audio Feedback (Sound on Click) ---
+    const audio = new Audio('https://www.soundjay.com/buttons/beep-01a.wav'); // Egyszerű sci-fi hang
+    const socialButtons = document.querySelectorAll('.social-btn, .featured-link');
+
+    socialButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            audio.currentTime = 0; // Mindig az elejéről játssza le
+            audio.play();
+        });
+        // Plusz neon vibrálás a kattintásra
+        btn.addEventListener('mousedown', () => {
+            btn.style.boxShadow = `0 0 40px ${btn.style.borderColor}, 0 0 10px white`;
+        });
+        btn.addEventListener('mouseup', () => {
+            // Visszaállítja az eredeti árnyékot (a CSS-ben definiáltra)
+            setTimeout(() => {
+                btn.style.boxShadow = ''; 
+            }, 100);
+        });
+    });
+
+    // --- 4. Mátrix Eső (Canvas) ---
+    // ... (A korábbi teljes Mátrix Canvas kód ide jön)
+    // Ne feledje, itt kell inicializálni a Canvas-t!
+    // A canvas-t a <body> elején már létrehoztuk a korábbi kódban.
+    
+    // ... (az `initializeMatrix()` és `drawMatrix()` függvények ide jönnek)
+    
+    // Elindítjuk az animációs ciklust
+    // (A fenti setInterval(drawMatrix, 50) is marad)
+
+
+
+
+    // --- 5. Ambient Audio Start ---
+    const ambientAudio = document.getElementById('ambient-drone');
+    
+    // Auto-lejátszás engedélyezése az első felhasználói interakció után (böngésző korlátozás miatt)
+    document.addEventListener('click', function startAmbient() {
+        if (ambientAudio.paused) {
+            ambientAudio.volume = 0.15; // Nagyon halk legyen
+            ambientAudio.play().catch(e => console.log('Ambient audio playback failed:', e));
+        }
+        document.removeEventListener('click', startAmbient);
+    });
+
+    // --- 3. Audio Feedback (Sound on Click) FRISSÍTÉS ---
+    // Használjunk egy frissebb, "szikrázóbb" hangot
+    const clickAudio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-electronic-arcade-lock-285.mp3'); 
+    
+    // ... (A socialButtons.forEach ciklus marad, de az `audio` változót cserélje `clickAudio`-ra)
+    socialButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            clickAudio.currentTime = 0;
+            clickAudio.play().catch(e => console.log('Click audio playback failed:', e));
+        });
+        // ... (mousedown/mouseup események maradnak)
+    });
+    
+    // ... (a többi JS kód, Parallax, Glitch Text, Mátrix Eső marad) ...
+
+    // --- 6. Kattintás/Glitch Effektus ---
+card.addEventListener('click', () => {
+    // 1. Vizsgálat: Mátrix Háttér rövid ideig pirosra vált
+    background.style.filter = 'brightness(3) hue-rotate(180deg)'; // Erősebb neon piros/sárga
+    
+    // 2. Kártya hirtelen elmozdítása (Glitch shake)
+    card.style.transform = `perspective(1000px) translate3d(${Math.random() * 5 - 2.5}px, ${Math.random() * 5 - 2.5}px, 10px)`;
+    
+    // 3. Visszaállítás rövid idő múlva
+    setTimeout(() => {
+        background.style.filter = 'none'; // Visszaáll a zöld színre (vagy amit a CSS beállít)
+        // A Parallax majd visszahúzza a kártyát a helyes pozícióba a mousemove eseményen keresztül
+    }, 80);
+});
+
+</script>
+<audio id="ambient-drone" loop>
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-system-468.mp3" type="audio/mp3">
+</audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    // ... (A korábbi JS kódok 0-tól 6-ig: Konzol Log, Glitch Text, Parallax, Audio, Random Glitch, stb. maradnak) ...
+
+    // --- 7. WEBGL HÁTTÉR (3D CYBERPUNK GRID) ---
+
+    let scene, camera, renderer, grid, ambientLight, mouseX = 0, mouseY = 0;
+    const container = document.body;
+
+    function initWebGL() {
+        // SCENE
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x121212, 1, 1500); // Köd (a háttérszín)
+
+        // CAMERA
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+        camera.position.set(0, 100, 1000);
+
+        // RENDERER
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+        renderer.domElement.id = 'webgl-canvas'; // Fontos a CSS-hez
+
+        // LIGHTS
+        ambientLight = new THREE.AmbientLight(0x404040, 5);
+        scene.add(ambientLight);
+
+        // GEOMETRY (A végtelen Cyberpunk rács)
+        const size = 2000;
+        const divisions = 200;
+        grid = new THREE.GridHelper(size, divisions, 0x00ffff, 0xff00ff);
+        grid.material.opacity = 0.4;
+        grid.material.transparent = true;
+        scene.add(grid);
+
+        // POZICIONÁLÁS ÉS FORGATÁS
+        grid.position.y = -200;
+        grid.rotation.x = Math.PI / 2; // Oldalra döntés
+        
+        // ESEMÉNYKEZELÉS
+        window.addEventListener('resize', onWindowResize, false);
+        document.addEventListener('mousemove', onDocumentMouseMove, false);
+    }
+
+    function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onDocumentMouseMove(event) {
+        // Értékek -1 és 1 között (a kamera mozgatásához)
+        mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+        mouseY = (event.clientY / window.innerHeight) * 2 - 1;
+    }
+
+    function animateWebGL() {
+        requestAnimationFrame(animateWebGL);
+
+        // Kamera finom mozgatása az egérkövetés alapján
+        camera.position.x += (mouseX * 500 - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY * 500 - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+        
+        // A rács végtelen "görgetése" a Z tengelyen
+        grid.position.z += 10;
+        if (grid.position.z > 200) {
+            grid.position.z -= 200;
+        }
+
+        renderer.render(scene, camera);
+    }
+
+    // Inicializálás és indítás
+    initWebGL();
+    animateWebGL();
+
+    // ... (a többi JS kód, mint a Parallax (ami most már a kártyát kezeli) és a Global Glitch marad) ...
+</script>
+
+</body>
+</html>
